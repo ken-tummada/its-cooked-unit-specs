@@ -1,0 +1,6 @@
+node_modules/
+*.tsbuildinfo
+
+# Generated artifacts (codegen output + emitted declarations); rebuilt in CI before publish.
+src/units.ts
+src/**/*.d.ts

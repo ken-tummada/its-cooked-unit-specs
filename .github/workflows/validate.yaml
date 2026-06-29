@@ -1,0 +1,51 @@
+name: validate
+
+on:
+  push:
+  pull_request:
+
+jobs:
+  validate-typescript:
+    name: codegen + validate (TypeScript)
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.13"
+
+      - uses: pnpm/action-setup@v4
+        with:
+          version: 11
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+
+      - name: Generate TypeScript
+        run: python codegen/gen_typescript.py
+
+      - name: Type-check emitted TypeScript
+        run: >
+          pnpm dlx --package=typescript tsc
+          --noEmit --strict --skipLibCheck
+          --target ES2022 --module ESNext --moduleResolution bundler
+          typescript/src/index.ts
+
+  validate-python:
+    name: codegen + validate (Python)
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.13"
+
+      - name: Generate Python
+        run: |
+          python codegen/gen_python.py
+
+      - name: Compile-check emitted Python
+        run: python -m compileall -q python/src

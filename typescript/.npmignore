@@ -1,0 +1,4 @@
+# Overrides .gitignore for packing so generated src/units.ts and emitted *.d.ts
+# (gitignored, regenerated in CI) are still included in the published tarball.
+node_modules/
+*.tsbuildinfo

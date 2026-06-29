@@ -1,0 +1,53 @@
+name: build
+
+on:
+  push:
+    tags:
+      - "v*"
+
+permissions:
+  contents: write
+
+jobs:
+  release:
+    name: build + write
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.13"
+
+      - uses: pnpm/action-setup@v4
+        with:
+          version: 11
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+
+      - name: Run Codegen
+        run: python codegen/gen_typescript.py
+
+      - name: Type-check and emit declarations
+        working-directory: typescript
+        run: pnpm run build
+
+      - name: Generate Python
+        run: python codegen/gen_python.py
+
+      - name: Commit generated files
+        run: |
+          git config user.name "release-bot"
+          git config user.email "actions@github.com"
+          git add -f python/src/
+          git add -f typescript/src/
+          git commit -m "chore: regenerate files for ${{ github.ref_name }}"
+
+      - name: Move tag to include generated files
+        run: |
+          git tag -f ${{ github.ref_name }}
+          git push origin ${{ github.ref_name }} --force

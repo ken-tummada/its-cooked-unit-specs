@@ -1,0 +1,28 @@
+[project]
+name = "its-cooked-unit-specs"
+version = "0.1.0"
+description = "Shared measurement-unit specifications for Python."
+readme = "README.md"
+requires-python = ">=3.11"
+license = "ISC"
+keywords = ["units", "measurement", "conversion", "cooking"]
+authors = [{ name = "its-cooked" }]
+classifiers = [
+  "Programming Language :: Python :: 3",
+  "Typing :: Typed",
+]
+dependencies = []
+
+[project.urls]
+Repository = "https://github.com/its-cooked/unit-specs"
+
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[tool.hatch.build]
+# measurement_units.py is generated & gitignored; force it into sdist+wheel.
+artifacts = ["src/unit_specs/measurement_units.py"]
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/unit_specs"]
