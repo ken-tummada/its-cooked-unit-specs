@@ -1,6 +1,6 @@
 {
   "name": "@its-cooked/unit-specs",
-  "version": "1.0.0",
+  "version": "2.0.0",
   "description": "Shared measurement-unit specifications, distributed as TypeScript source.",
   "type": "module",
   "main": "./src/index.ts",

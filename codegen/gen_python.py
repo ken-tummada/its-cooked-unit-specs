@@ -7,23 +7,38 @@ lines = [
     "from enum import Enum",
     "",
     "class Dimension(Enum):",
-    '    COUNT = "count"',
-    '    MASS = "mass"',
-    '    VOLUME = "volume"',
+]
+
+dims = set([v["dimension"] for v in units.values()])
+
+for dim in dims:
+    lines.append(f'    {dim.upper()} = "{dim}"')
+
+lines += [
     "",
-    "class MeasurementUnit:",
+    "class MeasurementUnit(Enum):",
+]
+
+for key in units:
+    lines.append(f'    {key.upper()} = "{key}"')
+
+lines += [
+    "",
+    "class MeasurementUnitValue:",
     "    dimension: Dimension",
     "    to_base: float",
     "",
-    "    def __init__(self, dimension: Dimension, to_base: float) -> None:",
+    "    def __init__(self, name: str, dimension: Dimension, to_base: float) -> None:",
+    "        self.name = name",
     "        self.dimension = dimension",
     "        self.to_base = to_base",
     "",
-    "MEASUREMENT_UNITS: Dict[str, MeasurementUnit] = {",
+    "MEASUREMENT_UNITS: Dict[MeasurementUnit, MeasurementUnitValue] = {",
 ]
 
 for key, spec in units.items():
-    lines.append(f'    "{key}": MeasurementUnit(')
+    lines.append(f'    MeasurementUnit("{key}"): MeasurementUnitValue(')
+    lines.append(f'        name="{spec["name"]}",')
     lines.append(f'        dimension=Dimension("{spec["dimension"]}"),')
     lines.append(f"        to_base={spec['toBase']},")
     lines.append(f"    ),")  # noqa: F541

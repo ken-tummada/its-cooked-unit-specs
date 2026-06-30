@@ -5,6 +5,9 @@
     "^[a-z_]+$": {
       "type": "object",
       "properties": {
+        "name": {
+          "type": "string"
+        },
         "dimension": {
           "type": "string",
           "enum": [
